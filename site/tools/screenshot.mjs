@@ -5,7 +5,7 @@ import puppeteer from 'puppeteer-core';
 const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const BASE = process.argv[2] || 'https://wingkinlui.github.io/newlabblock';
 const OUT = process.argv[3] || 'D:\\NewLabBlock\\work';
-const PASSWORD = 'tfcbioinform113';
+import { PASSWORD } from './password.mjs';
 
 const browser = await puppeteer.launch({
   executablePath: EDGE,

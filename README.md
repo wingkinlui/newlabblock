@@ -8,10 +8,6 @@ The site is password protected and published with GitHub Pages.
 
 **Live site:** <https://wingkinlui.github.io/newlabblock/>
 
-> **New to the project?** [GUIDE.md](GUIDE.md) explains how everything works —
-> the Python build pipeline, how HTML/CSS/JavaScript fit together, how a 3D
-> model is displayed in a web page, and how it all gets published.
-
 > **Note on the repository being public.** GitHub's free plan does not support
 > Pages for private repositories, so the repository has to be public. The
 > *content* is still protected: the 3D models, the photos and the collision

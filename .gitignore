@@ -2,6 +2,12 @@
 node_modules/
 work/
 
+# The site password, used by the local tests.  Must never be published.
+site/.password
+
+# Personal notes - kept on this machine only, not published.
+GUIDE.md
+
 # Raw source assets: the original camera photos and PolyCam captures are far
 # too large for a repository and are kept outside the published site.
 FloorPlan/

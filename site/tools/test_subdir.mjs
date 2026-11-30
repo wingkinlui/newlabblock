@@ -6,7 +6,7 @@ import puppeteer from 'puppeteer-core';
 
 const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const BASE = 'http://127.0.0.1:8098/site';
-const PASSWORD = 'tfcbioinform113';
+import { PASSWORD } from './password.mjs';
 
 const browser = await puppeteer.launch({
   executablePath: EDGE,
