@@ -286,6 +286,30 @@ first:
 ```javascript
 const plain = await fetchDecrypted(url);       // fetch + AES-GCM decrypt
 const blobUrl = URL.createObjectURL(new Blob([plain]));
+const gltf = await loader.loadAsync(blobUrl);  // load from memory
+```
+
+The model never exists on disk in readable form — it is fetched as
+ciphertext, decrypted in the browser's memory, and handed to Three.js as a
+temporary in-memory URL.
+
+### 3.6 Picking and measuring
+
+To measure, you need to know which point in 3D the mouse is pointing at.
+That is a **raycast**: build a ray from the camera through the mouse
+position, and ask the scene where it hits.
+
+```javascript
+const raycaster = new THREE.Raycaster();
+raycaster.setFromCamera(ndc, this.camera);
+const hits = raycaster.intersectObjects(this.pickables, false);
+const point = hits[0].point.clone();    // a position in the room
+const distance = pointA.distanceTo(pointB);  // metres
+```
+
+Because the captures are in real-world metres (PolyCam writes real scale),
+that distance is a real distance. The `three-mesh-bvh` library builds a
+spatial index over the triangles so this stays fast on 343,000 triangles.
 
 ---
 
@@ -417,31 +441,6 @@ git add -A && git commit -m "..." && git push origin main
 | **PBKDF2** | a slow, deliberate way to turn a password into a key |
 | **AES-GCM** | encryption that also detects tampering |
 | **nonce** | a random number used once, to make each encryption unique |
-
-const gltf = await loader.loadAsync(blobUrl);  // load from memory
-```
-
-The model never exists on disk in readable form — it is fetched as
-ciphertext, decrypted in the browser's memory, and handed to Three.js as a
-temporary in-memory URL.
-
-### 3.6 Picking and measuring
-
-To measure, you need to know which point in 3D the mouse is pointing at.
-That is a **raycast**: build a ray from the camera through the mouse
-position, and ask the scene where it hits.
-
-```javascript
-const raycaster = new THREE.Raycaster();
-raycaster.setFromCamera(ndc, this.camera);
-const hits = raycaster.intersectObjects(this.pickables, false);
-const point = hits[0].point.clone();    // a position in the room
-const distance = pointA.distanceTo(pointB);  // metres
-```
-
-Because the captures are in real-world metres (PolyCam writes real scale),
-that distance is a real distance. The `three-mesh-bvh` library builds a
-spatial index over the triangles so this stays fast on 343,000 triangles.
 
   const sin = Math.sin(this.yaw);
   const cos = Math.cos(this.yaw);
